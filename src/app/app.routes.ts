@@ -3,6 +3,7 @@ import { Tasks } from './tasks/tasks';
 import { NoTaskPlaceholder } from './tasks/no-task-placeholder/no-task-placeholder';
 import { UserTasks } from './users/user-tasks/user-tasks';
 import { AddTask } from './tasks/add-task/add-task';
+import { NotFound } from './not-found/not-found';
 
 export const routes: Routes = [
   {
@@ -28,5 +29,9 @@ export const routes: Routes = [
         component: AddTask, // <your-domain>/users/{userId}/add
       },
     ],
+  },
+  {
+    path: '**',
+    component: NotFound, // fallback for non-found user
   },
 ];
