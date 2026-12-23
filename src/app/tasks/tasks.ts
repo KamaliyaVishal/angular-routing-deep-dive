@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { Task } from './task/task';
 import { TaskModel } from './task/task.model';
 
@@ -9,5 +9,6 @@ import { TaskModel } from './task/task.model';
   templateUrl: './tasks.html',
 })
 export class Tasks {
+  userId = input.required<string>();
   userTasks: TaskModel[] = [];
 }
