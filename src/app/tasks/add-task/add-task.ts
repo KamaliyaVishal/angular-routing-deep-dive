@@ -1,9 +1,10 @@
 import { Component, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TasksService } from '../tasks.service';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink],
   selector: 'app-add-task',
   styleUrl: './add-task.css',
   templateUrl: './add-task.html',
@@ -14,6 +15,7 @@ export class AddTask {
   enteredSummary = signal('');
   enteredDate = signal('');
   private tasksService = inject(TasksService);
+  private router = inject(Router);
 
   onSubmit() {
     this.tasksService.addTask(
@@ -24,5 +26,10 @@ export class AddTask {
       },
       this.userId(),
     );
+
+    this.router.navigate(['/users', this.userId(), 'tasks'], {
+      // 
+      replaceUrl: true,
+    });
   }
 }
