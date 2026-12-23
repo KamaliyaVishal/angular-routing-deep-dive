@@ -28,10 +28,17 @@ export const routes: Routes = [
         path: 'tasks/add',
         component: AddTask, // <your-domain>/users/{userId}/add
       },
+      {
+        // Defines a default route redirect that automatically forwards the user to the 'tasks' path whenever the URL matches an empty path segment
+        path: '',
+        redirectTo: 'tasks',
+        pathMatch: 'prefix',
+      },
     ],
   },
   {
+    // fallback for non-found user
     path: '**',
-    component: NotFound, // fallback for non-found user
+    component: NotFound,
   },
 ];
