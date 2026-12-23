@@ -13,7 +13,7 @@ export const routes: Routes = [
   //   component: Tasks, // <your-domain>/tasks
   // },
 
-  //Dynamic routers path
+  // Dynamic routers path
   {
     path: 'users/:userId', // <your-domain>/users/{userId}
     component: UserTasks,

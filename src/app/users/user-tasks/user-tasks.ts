@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
+import { UsersService } from '../users.service';
 
 @Component({
   imports: [],
@@ -6,4 +7,9 @@ import { Component } from '@angular/core';
   styleUrl: './user-tasks.css',
   templateUrl: './user-tasks.html',
 })
-export class UserTasks {}
+export class UserTasks {
+  userId = input.required<string>();
+  private userService = inject(UsersService);
+
+  userName = computed(() => this.userService.users.find((u) => u.id === this.userId())?.name);
+}
