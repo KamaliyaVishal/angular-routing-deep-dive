@@ -16,6 +16,15 @@ export class Tasks {
   order = input<'asc' | 'desc'>();
 
   userTasks = computed(() =>
-    this.taskService.allTasks().filter((task) => task.userId === this.userId()),
+    this.taskService
+      .allTasks()
+      .filter((task) => task.userId === this.userId())
+      .sort((a, b) => {
+        if (this.order() === 'desc') {
+          return a.title > b.title ? -1 : 1;
+        } else {
+          return a.title > b.title ? 1 : -1;
+        }
+      }),
   );
 }
