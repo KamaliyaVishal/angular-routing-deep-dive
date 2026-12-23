@@ -1,9 +1,9 @@
 import { Component, computed, input } from '@angular/core';
 import { UserModel } from './user.model';
-import { RouterLink } from '@angular/router';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, RouterLinkActive],
   selector: 'app-user',
   styleUrl: './user.css',
   templateUrl: './user.html',
