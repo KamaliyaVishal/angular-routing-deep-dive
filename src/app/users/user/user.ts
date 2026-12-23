@@ -1,6 +1,7 @@
 import { Component, computed, input } from '@angular/core';
-import { UserModel } from './user.model';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+
+import { UserModel } from './user.model';
 
 @Component({
   imports: [RouterLink, RouterLinkActive],

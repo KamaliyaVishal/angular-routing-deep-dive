@@ -1,8 +1,9 @@
 import { Component, computed, inject, input } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 import { UsersService } from '../users.service';
 
 @Component({
-  imports: [],
+  imports: [RouterOutlet],
   selector: 'app-user-tasks',
   styleUrl: './user-tasks.css',
   templateUrl: './user-tasks.html',

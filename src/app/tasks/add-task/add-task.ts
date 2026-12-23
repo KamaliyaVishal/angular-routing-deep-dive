@@ -1,6 +1,6 @@
 import { Component, inject, input, signal } from '@angular/core';
-import { TasksService } from '../tasks.service';
 import { FormsModule } from '@angular/forms';
+import { TasksService } from '../tasks.service';
 
 @Component({
   imports: [FormsModule],

@@ -1,8 +1,8 @@
 import { Component, inject, input } from '@angular/core';
+import { DatePipe } from '@angular/common';
 import { TasksService } from '../tasks.service';
 import { TaskModel } from './task.model';
 import { Card } from '../../shared/card/card';
-import { DatePipe } from '@angular/common';
 
 @Component({
   imports: [Card, DatePipe],
