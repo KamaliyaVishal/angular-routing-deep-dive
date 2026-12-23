@@ -1,5 +1,11 @@
 <div>
-  <a [routerLink]="['users', user().id]" routerLinkActive="selected">
+  <!-- dynamically builds a URL path from an array of route segments and navigates to it without a full page reload.
+   
+  ['users', user().id] = Relative to the currently active route. (ex: /dashboard/users/u1)
+  ['/users', user().id] = Absolute from the root of the application. (ex: /users/u1)
+
+  -->
+  <a [routerLink]="['/users', user().id]" routerLinkActive="selected">
     <img [src]="imagePath()" [alt]="user().name" />
     <span>{{ user().name }}</span>
   </a>
