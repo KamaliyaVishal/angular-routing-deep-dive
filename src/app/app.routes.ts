@@ -1,8 +1,18 @@
-import { Routes } from '@angular/router';
+import { CanMatchFn, RedirectCommand, Router, Routes } from '@angular/router';
 import { NoTaskPlaceholder } from './tasks/no-task-placeholder/no-task-placeholder';
 import { resolveUserName, UserTasks } from './users/user-tasks/user-tasks';
 import { NotFound } from './not-found/not-found';
 import { UserTasksRoutes } from './users/users.routes';
+import { inject } from '@angular/core';
+
+const dummyCanMatch: CanMatchFn = (route, segment) => {
+  const router = inject(Router);
+  const shouldGetAccess = Math.random();
+  if (shouldGetAccess < 0.5) {
+    return true;
+  }
+  return new RedirectCommand(router.parseUrl('/unauthorized'));
+};
 
 export const routes: Routes = [
   {
@@ -31,6 +41,7 @@ export const routes: Routes = [
     resolve: {
       userName: resolveUserName,
     },
+    canMatch: [dummyCanMatch],
   },
   {
     // fallback for non-found user
