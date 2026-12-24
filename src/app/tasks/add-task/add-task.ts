@@ -16,6 +16,7 @@ export class AddTask {
   enteredDate = signal('');
   private tasksService = inject(TasksService);
   private router = inject(Router);
+  submitted = false;
 
   onSubmit() {
     this.tasksService.addTask(
@@ -26,6 +27,7 @@ export class AddTask {
       },
       this.userId(),
     );
+    this.submitted = true;
 
     this.router.navigate(['/users', this.userId(), 'tasks'], {
       // Replaces the current URL in the browser's history stack instead of adding a new entry, preventing the user from returning to the previous page when clicking the Back button.
@@ -35,6 +37,10 @@ export class AddTask {
 }
 
 export const canLeaveEditPage: CanDeactivateFn<AddTask> = (component) => {
+  if (component.submitted) {
+    return true;
+  }
+
   if (component.enteredTitle() || component.enteredSummary() || component.enteredDate()) {
     return window.confirm(
       'Are you sure you want to leave this page? Any unsaved changes will be lost.',
