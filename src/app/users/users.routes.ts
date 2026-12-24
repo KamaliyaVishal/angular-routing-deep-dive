@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { Tasks } from '../tasks/tasks';
-import { AddTask } from '../tasks/add-task/add-task';
+import { AddTask, canLeaveEditPage } from '../tasks/add-task/add-task';
 
 export const UserTasksRoutes: Routes = [
   {
@@ -10,6 +10,7 @@ export const UserTasksRoutes: Routes = [
   {
     path: 'tasks/add',
     component: AddTask, // <your-domain>/users/{userId}/add
+    canDeactivate: [canLeaveEditPage],
   },
   {
     // Defines a default route redirect that automatically forwards the user to the 'tasks' path whenever the URL matches an empty path segment
