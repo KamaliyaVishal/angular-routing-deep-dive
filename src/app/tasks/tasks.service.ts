@@ -1,7 +1,7 @@
 import { Injectable, signal } from '@angular/core';
 import { AddTaskModel } from './task/task.model';
 
-@Injectable({ providedIn: 'root' })
+@Injectable()
 export class TasksService {
   private tasks = signal([
     {

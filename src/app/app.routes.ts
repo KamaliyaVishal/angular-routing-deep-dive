@@ -30,7 +30,6 @@ export const routes: Routes = [
 
     // Route defination in seperate file
     // children: UserTasksRoutes,
-
     loadChildren: () => import('./users/users.routes').then((mod) => mod.UserTasksRoutes),
 
     // Add static data to route
