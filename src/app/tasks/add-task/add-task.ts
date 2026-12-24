@@ -28,7 +28,7 @@ export class AddTask {
     );
 
     this.router.navigate(['/users', this.userId(), 'tasks'], {
-      // 
+      // Replaces the current URL in the browser's history stack instead of adding a new entry, preventing the user from returning to the previous page when clicking the Back button.
       replaceUrl: true,
     });
   }
