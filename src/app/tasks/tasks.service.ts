@@ -1,8 +1,10 @@
-import { Injectable, signal } from '@angular/core';
+import { inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { AddTaskModel } from './task/task.model';
 
 @Injectable()
 export class TasksService {
+  private platformId = inject(PLATFORM_ID);
   private tasks = signal([
     {
       id: 't1',
@@ -30,7 +32,11 @@ export class TasksService {
   allTasks = this.tasks.asReadonly();
 
   constructor() {
-    const tasks = localStorage.getItem('tasks');
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+
+    const tasks = window.localStorage.getItem('tasks');
 
     if (tasks) {
       this.tasks.set(JSON.parse(tasks));
@@ -57,6 +63,8 @@ export class TasksService {
   }
 
   private saveTasks() {
-    localStorage.setItem('tasks', JSON.stringify(this.tasks()));
+    if (isPlatformBrowser(this.platformId)) {
+      window.localStorage.setItem('tasks', JSON.stringify(this.tasks()));
+    }
   }
 }
