@@ -1,13 +1,14 @@
 import { Routes } from '@angular/router';
 import { AddTask, canLeaveEditPage } from '../tasks/add-task/add-task';
+import { Tasks } from '../tasks/tasks';
 
 export const UserTasksRoutes: Routes = [
   {
     path: 'tasks',
-    // component: Tasks, // <your-domain>/users/{userId}/tasks
+    component: Tasks, // <your-domain>/users/{userId}/tasks
 
     // lazy-loads a standalone component on demand only when the user visits that specific route, rather than bundling it into the initial application download.
-    loadComponent: () => import('../tasks/tasks').then((mod) => mod.Tasks),
+    // No need for lazy loading here because the entire UserTasksRoutes is already lazy-loaded in app.routes
     runGuardsAndResolvers: 'always',
   },
   {

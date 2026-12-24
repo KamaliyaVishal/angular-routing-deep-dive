@@ -2,7 +2,6 @@ import { CanMatchFn, RedirectCommand, Router, Routes } from '@angular/router';
 import { NoTaskPlaceholder } from './tasks/no-task-placeholder/no-task-placeholder';
 import { resolveUserName, UserTasks } from './users/user-tasks/user-tasks';
 import { NotFound } from './not-found/not-found';
-import { UserTasksRoutes } from './users/users.routes';
 import { inject } from '@angular/core';
 
 const dummyCanMatch: CanMatchFn = (route, segment) => {
@@ -30,7 +29,9 @@ export const routes: Routes = [
     component: UserTasks,
 
     // Route defination in seperate file
-    children: UserTasksRoutes,
+    // children: UserTasksRoutes,
+
+    loadChildren: () => import('./users/users.routes').then((mod) => mod.UserTasksRoutes),
 
     // Add static data to route
     data: {
