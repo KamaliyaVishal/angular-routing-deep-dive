@@ -6,6 +6,7 @@ export const UserTasksRoutes: Routes = [
   {
     path: 'tasks',
     component: Tasks, // <your-domain>/users/{userId}/tasks
+    runGuardsAndResolvers: 'always',
   },
   {
     path: 'tasks/add',
