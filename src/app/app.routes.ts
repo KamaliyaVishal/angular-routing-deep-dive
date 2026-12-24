@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { NoTaskPlaceholder } from './tasks/no-task-placeholder/no-task-placeholder';
-import { UserTasks } from './users/user-tasks/user-tasks';
+import { resolveUserName, UserTasks } from './users/user-tasks/user-tasks';
 import { NotFound } from './not-found/not-found';
 import { UserTasksRoutes } from './users/users.routes';
 
@@ -18,8 +18,19 @@ export const routes: Routes = [
   {
     path: 'users/:userId', // <your-domain>/users/{userId}
     component: UserTasks,
-    //Route defination in seperate file
+
+    // Route defination in seperate file
     children: UserTasksRoutes,
+
+    // Add static data to route
+    data: {
+      message: 'Meaningful info here',
+    },
+
+    //Resolving route related dynamic data
+    resolve: {
+      userName: resolveUserName,
+    },
   },
   {
     // fallback for non-found user
